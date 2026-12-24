@@ -1,0 +1,6 @@
+{
+  "name": "Tripster Holidays",
+  "description": "Explore South India with Tripster Holidays — curated destinations across Tamil Nadu, Kerala, Karnataka, Goa, Dandeli, Gokarna, and Udupi with luxury transport and instant trip enquiry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

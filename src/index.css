@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-50: #fefce8;
+  --color-gold-100: #fef9c3;
+  --color-gold-200: #fef08a;
+  --color-gold-300: #fde047;
+  --color-gold-400: #facc15;
+  --color-gold-500: #eab308;
+  --color-gold-600: #ca8a04;
+  --color-gold-700: #a16207;
+
+  --color-obsidian-950: #0b0b0a;
+  --color-obsidian-900: #111110;
+  --color-obsidian-850: #161616;
+  --color-obsidian-800: #1a1a19;
+  --color-obsidian-700: #242321;
+  --color-obsidian-600: #37332e;
+
+  --font-heading: "Poppins", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: #161616;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #161616;
+    color: #f5f0e7;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+/* ===== Subtle Hero Zoom Animation ===== */
+@keyframes heroZoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.hero-bg-zoom {
+  animation: heroZoom 22s ease-in-out infinite alternate;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up-1 {
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+.animate-fade-up-2 {
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+.animate-fade-up-3 {
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+.animate-fade-up-4 {
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+.animate-fade-up-5 {
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-rise {
+  animation: modalRise 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ===== 3D Tilt Card with Gold Radial Glow ===== */
+.tilt-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.tilt-card.tilt-active {
+  transition:
+    transform 0.08s linear,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  border-color: rgba(250, 204, 21, 0.65);
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(250, 204, 21, 0.14);
+}
+
+.tilt-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 210px at var(--glow-x) var(--glow-y),
+    rgba(250, 204, 21, 0.18),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tilt-card.tilt-active::before {
+  opacity: 1;
+}
+
+.tilt-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .tilt-card.tilt-active {
+    transform: none;
+  }
+  .hero-bg-zoom {
+    animation: none;
+    transform: scale(1.04);
+  }
+  .animate-fade-up-1,
+  .animate-fade-up-2,
+  .animate-fade-up-3,
+  .animate-fade-up-4,
+  .animate-fade-up-5,
+  .animate-modal-rise {
+    animation: none;
+  }
+}
+
+/* ===== Exact class support for KarnatakaPage.jsx ===== */
+.tn-districts-section {
+  min-height: 100vh;
+  background: #111110;
+  padding: 120px 0 96px;
+}
+
+.tn-districts-section .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.tn-districts-section .section-header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 36px;
+}
+
+.tn-districts-section .section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #facc15;
+  margin-bottom: 12px;
+}
+
+.tn-districts-section .section-header h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.tn-districts-section .section-sub {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #aaa398;
+}
+
+.tn-page-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.tn-page-top .page-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 3px;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fef08a;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.tn-page-top .page-back:hover {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.15);
+}
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.dest-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #242321;
+  border: 1px solid rgba(250, 204, 21, 0.16);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.dest-card:hover {
+  border-color: rgba(250, 204, 21, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.dest-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background: #161615;
+}
+
+.dest-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.dest-card:hover .dest-image img {
+  transform: scale(1.06);
+}
+
+.dest-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 2px;
+  background: #facc15;
+  color: #14120d;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.dest-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.dest-body h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.dest-body p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #aaa398;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.dest-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: #facc15;
+  color: #14120d;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .tn-districts-section {
+    padding: 104px 0 72px;
+  }
+  .tn-districts-section .container {
+    padding: 0 16px;
+  }
+}
+
